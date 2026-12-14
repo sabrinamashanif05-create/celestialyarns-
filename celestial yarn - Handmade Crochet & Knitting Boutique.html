@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>celestial yarn | Handmade Crochet & Knitting Boutique</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mint: '#EAF7EC',
+            stoneWarm: '#E2D9D9',
+            petal: '#DEAFC2',
+            orchid: '#D480BB',
+            lavender: '#A775C9',
+            plum: '#2C2233',
+            plumSoft: '#5A4A65',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-mint: #EAF7EC;
+      --bg-stone: #E2D9D9;
+      --accent-petal: #DEAFC2;
+      --accent-orchid: #D480BB;
+      --accent-lavender: #A775C9;
+      --text-plum: #2C2233;
+    }
+
+    body {
+      background-color: #EAF7EC;
+      color: #2C2233;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Subtle boutique card & media frame styling */
+    .boutique-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 217, 217, 0.9);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .boutique-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(167, 117, 201, 0.16);
+      border-color: #DEAFC2;
+    }
+
+    .media-placeholder {
+      background: linear-gradient(145deg, #E2D9D9 0%, #EAF7EC 100%);
+      border: 1.5px dashed #A775C9;
+    }
+
+    /* Smooth section transitions */
+    .view-section {
+      animation: fadeGentle 0.35s ease-out;
+    }
+
+    @keyframes fadeGentle {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAF7EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DEAFC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D480BB;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-petal selection:text-plum">
+
+  <!-- Owner Edit Studio Bar (Visible only when unlocked with 121123) -->
+  <div id="ownerToolbar" class="hidden sticky top-0 z-50 bg-plum text-white border-b border-lavender/40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lavender/30 text-petal font-medium">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Owner Studio Active
+        </span>
+        <span class="hidden md:inline text-white/75">All uploads & edits save automatically in your browser.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="openLogoModal()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center gap-1.5">
+          <i data-lucide="image" class="w-3.5 h-3.5 text-petal"></i> Upload Logo
+        </button>
+        <button onclick="openHeroModal()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center gap-1.5">
+          <i data-lucide="layout-template" class="w-3.5 h-3.5 text-petal"></i> Edit Hero
+        </button>
+        <button onclick="openProductFormModal()" class="px-3 py-1.5 rounded-full bg-orchid hover:bg-orchid/90 text-white font-medium transition flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Product
+        </button>
+        <button onclick="openStoryModal()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-petal"></i> Edit Story
+        </button>
+        <button onclick="openGalleryModal()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center gap-1.5">
+          <i data-lucide="camera" class="w-3.5 h-3.5 text-petal"></i> Add Gallery Media
+        </button>
+        <button onclick="exportBackup()" title="Download backup JSON" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center gap-1">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Backup</span>
+        </button>
+        <label title="Restore backup JSON" class="cursor-pointer px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center gap-1">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Restore</span>
+          <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+        </label>
+        <button onclick="lockOwnerMode()" class="px-3 py-1.5 rounded-full bg-petal/25 hover:bg-petal/40 text-petal font-medium transition flex items-center gap-1">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-mint/90 backdrop-blur-md border-b border-stoneWarm/80" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo + Name -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div id="navLogoContainer" class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center bg-white border border-petal shadow-sm shrink-0">
+            <!-- Default monogram badge until owner uploads her real logo -->
+            <span class="font-editorial italic font-bold text-xl text-lavender">cy</span>
+          </div>
+          <div>
+            <span class="block font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-plum group-hover:text-lavender transition">
+              celestial yarn
+            </span>
+            <span class="block text-[11px] uppercase tracking-[0.18em] text-plumSoft -mt-1">
+              Handmade Crochet & Knit
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link py-1.5 text-plum hover:text-orchid transition border-b-2 border-transparent">Home</button>
+          <button onclick="navigateTo('shop')" data-nav="shop" class="nav-link py-1.5 text-plum hover:text-orchid transition border-b-2 border-transparent">Shop Collection</button>
+          <button onclick="navigateTo('story')" data-nav="story" class="nav-link py-1.5 text-plum hover:text-orchid transition border-b-2 border-transparent">Our Story</button>
+          <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link py-1.5 text-plum hover:text-orchid transition border-b-2 border-transparent">Gallery & Videos</button>
+          <button onclick="navigateTo('custom')" data-nav="custom" class="nav-link py-1.5 text-plum hover:text-orchid transition border-b-2 border-transparent">Custom Orders</button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link py-1.5 text-plum hover:text-orchid transition border-b-2 border-transparent">Contact</button>
+        </nav>
+
+        <!-- Right Actions: Owner Edit & Mobile Menu -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="handleOwnerButtonClick()" id="headerOwnerBtn" class="px-3.5 py-2 rounded-full text-xs font-medium border border-stoneWarm bg-white/80 hover:border-lavender text-plumSoft hover:text-lavender transition flex items-center gap-1.5">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span id="headerOwnerBtnText">Owner Edit</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-full bg-white/80 border border-stoneWarm text-plum hover:bg-petal/30 transition">
+            <i data-lucide="menu" class="w-5 h-5" id="mobileMenuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-mint border-b border-stoneWarm px-4 pt-2 pb-5 space-y-1.5">
+      <button onclick="navigateTo('home')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-petal/30">Home</button>
+      <button onclick="navigateTo('shop')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-petal/30">Shop Collection</button>
+      <button onclick="navigateTo('story')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-petal/30">Our Story</button>
+      <button onclick="navigateTo('gallery')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-petal/30">Gallery & Videos</button>
+      <button onclick="navigateTo('custom')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-petal/30">Custom Orders</button>
+      <button onclick="navigateTo('contact')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-petal/30">Contact</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow">
+
+    <!-- ==================== 1. HOMEPAGE VIEW ==================== -->
+    <section id="view-home" class="view-section">
+      <!-- Hero Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-petal/35 border border-petal text-xs font-medium tracking-wide text-plum">
+              <i data-lucide="heart" class="w-3.5 h-3.5 text-orchid"></i>
+              Slow-Crafted Artisan Yarn Studio
+            </div>
+
+            <h1 id="heroHeadline" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.12] text-plum">
+              Handmade with Love, Crafted to Last
+            </h1>
+
+            <p id="heroIntro" class="text-base sm:text-lg text-plumSoft leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Welcome to <span class="font-medium text-plum">celestial yarn</span> — a cosy corner for everlasting crochet flower bouquets, delicate yarn crafts, and heartfelt knitted keepsakes made stitch by stitch with patience and care.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <button onclick="navigateTo('shop')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-orchid hover:bg-lavender text-white font-medium text-sm shadow-sm transition flex items-center justify-center gap-2">
+                Explore Our Collection
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="navigateTo('custom')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/85 hover:bg-petal/30 border border-stoneWarm text-plum font-medium text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-lavender"></i>
+                Custom Order
+              </button>
+            </div>
+
+            <!-- Subtle Craft Highlights -->
+            <div class="pt-4 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 border-t border-stoneWarm/80 text-xs text-plumSoft">
+              <div>
+                <span class="block font-editorial text-xl font-semibold text-lavender">100%</span>
+                Handmade Stitches
+              </div>
+              <div>
+                <span class="block font-editorial text-xl font-semibold text-orchid">Everlasting</span>
+                Crochet Blooms
+              </div>
+              <div>
+                <span class="block font-editorial text-xl font-semibold text-plum">Custom</span>
+                Made-to-Order Gifts
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Original Media Slot -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-[2rem] p-3 bg-white/80 border border-stoneWarm shadow-sm">
+              <div id="heroMediaContainer" class="aspect-[4/4] sm:aspect-[5/4] w-full rounded-[1.5rem] overflow-hidden relative flex items-center justify-center">
+                <!-- Populated dynamically with uploaded hero photo/video or clean placeholder -->
+              </div>
+              <button onclick="openHeroModal()" class="owner-only hidden absolute top-6 right-6 px-3.5 py-2 rounded-full bg-plum/90 text-white text-xs font-medium shadow-md hover:bg-lavender transition flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i> Change Hero Media
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Products Section -->
+      <div class="bg-white/55 border-y border-stoneWarm/70 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-orchid font-semibold">Curated Selection</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-plum mt-1">Featured Creations</h2>
+            </div>
+            <button onclick="navigateTo('shop')" class="text-sm font-medium text-lavender hover:text-orchid transition inline-flex items-center gap-1.5">
+              View All Products <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="homeFeaturedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+
+      <!-- Best-Selling Products Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-lavender font-semibold">Customer Favourites</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-plum mt-1">Best-Selling Pieces</h2>
+          </div>
+          <button onclick="navigateTo('shop')" class="text-sm font-medium text-orchid hover:text-lavender transition inline-flex items-center gap-1.5">
+            Browse Full Catalogue <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="homeBestSellerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Short Brand Introduction Snippet -->
+      <div class="bg-stoneWarm/35 border-y border-stoneWarm/80 py-14">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-petal/40 text-xs font-medium text-plum">Behind the Stitches</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-plum">Every Loop Tells a Quiet, Thoughtful Story</h2>
+          <p id="homeStorySnippet" class="text-plumSoft leading-relaxed text-base sm:text-lg">
+            At celestial yarn, nothing is rushed or mass-produced. Each petal, leaf, and knitted detail is shaped by hand using soft, carefully chosen yarns—created to bring warmth into your home or serve as a meaningful keepsake that never fades.
+          </p>
+          <div class="pt-2">
+            <button onclick="navigateTo('story')" class="px-6 py-3 rounded-full bg-white border border-petal hover:bg-petal/30 text-plum text-sm font-medium transition inline-flex items-center gap-2">
+              Read Our Story <i data-lucide="book-open" class="w-4 h-4 text-lavender"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Gallery Preview Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-orchid font-semibold">From the Studio</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-plum mt-1">Handmade Moments & Textures</h2>
+          </div>
+          <button onclick="navigateTo('gallery')" class="text-sm font-medium text-lavender hover:text-orchid transition inline-flex items-center gap-1.5">
+            Open Full Gallery & Videos <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="homeGalleryStrip" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Promotional Gift Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="rounded-[2rem] bg-gradient-to-br from-petal/45 via-white/85 to-lavender/25 border border-petal p-8 sm:p-12 text-center sm:text-left flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-xs font-medium text-orchid">
+              <i data-lucide="gift" class="w-3.5 h-3.5"></i> Thoughtful Personalised Gifting
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-plum">
+              Looking for a Custom Bouquet or Special Handmade Gift?
+            </h2>
+            <p class="text-plumSoft text-sm sm:text-base leading-relaxed">
+              Choose your favourite flowers, colour palette, and wrapping style for graduations, anniversaries, birthdays, or heartfelt surprises.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
+            <button onclick="navigateTo('custom')" class="px-6 py-3.5 rounded-full bg-lavender hover:bg-orchid text-white text-sm font-medium transition text-center">
+              Request Custom Order
+            </button>
+            <a href="https://wa.me/60178158867?text=Hi%20celestial%20yarn!%20I%20would%20love%20to%20enquire%20about%20a%20handmade%20gift." target="_blank" rel="noopener" class="px-6 py-3.5 rounded-full bg-white hover:bg-mint border border-stoneWarm text-plum text-sm font-medium transition flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4 text-orchid"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SHOP COLLECTION VIEW ==================== -->
+    <section id="view-shop" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+          <span class="text-xs uppercase tracking-[0.2em] text-orchid font-semibold">Handmade Catalogue</span>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-plum">Our Crochet & Knit Collection</h1>
+          <p class="text-sm sm:text-base text-plumSoft">
+            Explore our handcrafted pieces by category. Click any item to view full details, available colours, and place an order via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="shopCategoryPills" class="flex flex-wrap items-center justify-center gap-2 mb-10"></div>
+
+        <!-- Owner Add Product Prompt Bar -->
+        <div class="owner-only hidden mb-8 p-4 rounded-2xl bg-white border border-dashed border-lavender flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm text-plum">
+            <strong>Owner Tip:</strong> Click <em>"Edit"</em> on any template card below to upload your real product photo, actual price, and description—or add a brand-new item.
+          </div>
+          <button onclick="openProductFormModal()" class="px-4 py-2 rounded-full bg-orchid text-white text-xs font-medium hover:bg-lavender transition flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add New Product
+          </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="shopProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. OUR STORY VIEW ==================== -->
+    <section id="view-story" class="view-section hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+          <span class="text-xs uppercase tracking-[0.2em] text-lavender font-semibold">About celestial yarn</span>
+          <h1 id="storyTitle" class="font-editorial text-4xl sm:text-5xl font-semibold text-plum">Crafted Slowly, Shared Warmly</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Narrative Column -->
+          <div class="lg:col-span-6 space-y-5 boutique-card rounded-[2rem] p-7 sm:p-10">
+            <p id="storyPara1" class="text-plum leading-relaxed text-base">
+              celestial yarn began with a simple love for quiet afternoons, soft skeins of yarn, and the joy of turning a single thread into something comforting and lasting. What started as small handmade gifts for loved ones blossomed into a personal studio dedicated to crochet florals, cosy knitwear, and bespoke yarn creations.
+            </p>
+            <p id="storyPara2" class="text-plumSoft leading-relaxed text-base">
+              Unlike factory-made items, every piece here takes hours of steady handwork, patience, and close attention to texture and shape. Whether it is a single crocheted stem or a full custom bouquet, each stitch carries warmth and care meant to be treasured for years.
+            </p>
+            <p id="storyPara3" class="text-plumSoft leading-relaxed text-base">
+              Thank you for supporting independent handmade craft and allowing celestial yarn to be part of your thoughtful gifts and everyday moments.
+            </p>
+
+            <div class="pt-4 border-t border-stoneWarm flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="font-editorial italic text-2xl text-lavender">With love, celestial yarn</p>
+              </div>
+              <button onclick="openStoryModal()" class="owner-only hidden px-4 py-2 rounded-full bg-plum text-white text-xs font-medium hover:bg-lavender transition flex items-center gap-1.5">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Story & Photos
+              </button>
+            </div>
+          </div>
+
+          <!-- Two Editable Real Photo Frames -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="boutique-card rounded-[1.75rem] p-3">
+              <div id="storyPhoto1Container" class="aspect-[16/10] w-full rounded-[1.25rem] overflow-hidden flex items-center justify-center"></div>
+              <p class="text-xs text-plumSoft px-2 pt-2.5 pb-1 flex items-center justify-between">
+                <span>Crafting Process & Yarn Details</span>
+                <button onclick="openStoryModal()" class="owner-only hidden text-orchid font-medium hover:underline">Upload Photo</button>
+              </p>
+            </div>
+
+            <div class="boutique-card rounded-[1.75rem] p-3">
+              <div id="storyPhoto2Container" class="aspect-[16/10] w-full rounded-[1.25rem] overflow-hidden flex items-center justify-center"></div>
+              <p class="text-xs text-plumSoft px-2 pt-2.5 pb-1 flex items-center justify-between">
+                <span>Finished Handmade Creations</span>
+                <button onclick="openStoryModal()" class="owner-only hidden text-orchid font-medium hover:underline">Upload Photo</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GALLERY & VIDEOS VIEW ==================== -->
+    <section id="view-gallery" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+          <span class="text-xs uppercase tracking-[0.2em] text-orchid font-semibold">Studio Showcase</span>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-plum">Gallery & Craft Videos</h1>
+          <p class="text-sm sm:text-base text-plumSoft">
+            A closer look at finished crochet pieces, flower arrangements, delicate yarn textures, and behind-the-scenes videos. Click any photo to enlarge.
+          </p>
+        </div>
+
+        <!-- Gallery Filter Pills -->
+        <div id="galleryFilterPills" class="flex flex-wrap items-center justify-center gap-2 mb-8"></div>
+
+        <!-- Owner Add Media Button -->
+        <div class="owner-only hidden mb-8 text-center">
+          <button onclick="openGalleryModal()" class="px-5 py-2.5 rounded-full bg-orchid hover:bg-lavender text-white text-sm font-medium shadow-sm transition inline-flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Upload Original Photo or Video to Gallery
+          </button>
+        </div>
+
+        <!-- Masonry / Editorial Grid -->
+        <div id="galleryGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CUSTOM ORDERS VIEW ==================== -->
+    <section id="view-custom" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center space-y-3 mb-10">
+          <span class="text-xs uppercase tracking-[0.2em] text-lavender font-semibold">Bespoke Creations</span>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-plum">Request a Custom Order</h1>
+          <p class="text-sm sm:text-base text-plumSoft max-w-xl mx-auto">
+            Have a specific bouquet palette, flower combination, or knitted gift in mind? Fill in your preferences below and send your enquiry directly to us on WhatsApp.
+          </p>
+        </div>
+
+        <form id="customOrderForm" onsubmit="submitCustomOrder(event)" class="boutique-card rounded-[2rem] p-6 sm:p-10 space-y-6">
+          <!-- Product or Flower Selection -->
+          <div>
+            <label class="block text-sm font-medium text-plum mb-2">Product or Flower Selection *</label>
+            <select id="customProductType" required class="w-full px-4 py-3 rounded-xl bg-white border border-stoneWarm focus:border-orchid focus:outline-none text-sm text-plum">
+              <option value="Crochet Flower Bouquet">Crochet Flower Bouquet</option>
+              <option value="Single / Mini Crochet Flowers">Single / Mini Crochet Flowers</option>
+              <option value="Handmade Yarn Crafts">Handmade Yarn Crafts</option>
+              <option value="Knitting Products">Knitting Products</option>
+              <option value="Handmade Gift Set">Handmade Gift Set</option>
+              <option value="Other Custom Crochet Idea">Other Custom Crochet Idea</option>
+            </select>
+          </div>
+
+          <!-- Preferred Colours -->
+          <div>
+            <label class="block text-sm font-medium text-plum mb-2">Preferred Colours</label>
+            <div class="flex flex-wrap gap-2 mb-3" id="customColorSwatches">
+              <button type="button" onclick="toggleCustomSwatch('Soft Mint (#EAF7EC)')" class="swatch-btn px-3 py-1.5 rounded-full text-xs border border-stoneWarm bg-mint text-plum hover:border-orchid transition">Soft Mint</button>
+              <button type="button" onclick="toggleCustomSwatch('Warm Cream & Stone')" class="swatch-btn px-3 py-1.5 rounded-full text-xs border border-stoneWarm bg-stoneWarm/60 text-plum hover:border-orchid transition">Cream & Stone</button>
+              <button type="button" onclick="toggleCustomSwatch('Petal Pink')" class="swatch-btn px-3 py-1.5 rounded-full text-xs border border-stoneWarm bg-petal/50 text-plum hover:border-orchid transition">Petal Pink</button>
+              <button type="button" onclick="toggleCustomSwatch('Orchid Mauve')" class="swatch-btn px-3 py-1.5 rounded-full text-xs border border-stoneWarm bg-orchid/25 text-plum hover:border-orchid transition">Orchid Mauve</button>
+              <button type="button" onclick="toggleCustomSwatch('Celestial Lavender')" class="swatch-btn px-3 py-1.5 rounded-full text-xs border border-stoneWarm bg-lavender/25 text-plum hover:border-orchid transition">Celestial Lavender</button>
+              <button type="button" onclick="toggleCustomSwatch('Pastel Mix')" class="swatch-btn px-3 py-1.5 rounded-full text-xs border border-stoneWarm bg-white text-plum hover:border-orchid transition">Pastel Mix</button>
+            </div>
+            <input type="text" id="customColoursInput" placeholder="e.g., Pastel pink, cream white, and sage green leaves..." class="w-full px-4 py-3 rounded-xl bg-white border border-stoneWarm focus:border-orchid focus:outline-none text-sm text-plum" />
+          </div>
+
+          <!-- Bouquet Size or Product Variation -->
+          <div>
+            <label class="block text-sm font-medium text-plum mb-2">Bouquet Size or Product Variation</label>
+            <input type="text" id="customSizeInput" placeholder="e.g., 3-stalk bouquet, medium size, keychain attachment, gift box..." class="w-full px-4 py-3 rounded-xl bg-white border border-stoneWarm focus:border-orchid focus:outline-none text-sm text-plum" />
+          </div>
+
+          <!-- Customisation Requests -->
+          <div>
+            <label class="block text-sm font-medium text-plum mb-2">Customisation Requests & Notes</label>
+            <textarea id="customNotesInput" rows="3" placeholder="Tell us about wrapping paper preferences, ribbon colour, gift card message, or target date..." class="w-full px-4 py-3 rounded-xl bg-white border border-stoneWarm focus:border-orchid focus:outline-none text-sm text-plum"></textarea>
+          </div>
+
+          <!-- Customer Name & Contact Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-plum mb-2">Your Name *</label>
+              <input type="text" id="customCustomerName" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-white border border-stoneWarm focus:border-orchid focus:outline-none text-sm text-plum" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-plum mb-2">Your Phone / Instagram / Threads *</label>
+              <input type="text" id="customCustomerContact" required placeholder="e.g., 012-3456789 or @username" class="w-full px-4 py-3 rounded-xl bg-white border border-stoneWarm focus:border-orchid focus:outline-none text-sm text-plum" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full py-4 rounded-full bg-orchid hover:bg-lavender text-white font-medium text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              Send Enquiry via WhatsApp (0178158867)
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & SOCIAL MEDIA VIEW ==================== -->
+    <section id="view-contact" class="view-section hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="boutique-card rounded-[2.25rem] p-8 sm:p-12 text-center space-y-6">
+          <div id="contactLogoContainer" class="w-20 h-20 mx-auto rounded-full overflow-hidden flex items-center justify-center bg-white border-2 border-petal shadow-sm">
+            <span class="font-editorial italic font-bold text-3xl text-lavender">cy</span>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-plum">celestial yarn</h1>
+            <p class="text-plumSoft text-sm sm:text-base max-w-lg mx-auto">
+              Have a question about an item, custom bouquet availability, or gift orders? Reach out directly through WhatsApp or connect with us on Threads and Instagram.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 max-w-2xl mx-auto">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/60178158867" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-mint/80 hover:bg-petal/35 border border-stoneWarm hover:border-orchid transition flex flex-col items-center gap-2 group">
+              <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-orchid shadow-sm group-hover:scale-105 transition">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <span class="font-medium text-sm text-plum">WhatsApp</span>
+              <span class="text-xs text-plumSoft">0178158867</span>
+            </a>
+
+            <!-- Threads -->
+            <a href="https://www.threads.net/@celestialyarns" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-mint/80 hover:bg-petal/35 border border-stoneWarm hover:border-lavender transition flex flex-col items-center gap-2 group">
+              <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-lavender shadow-sm group-hover:scale-105 transition">
+                <i data-lucide="at-sign" class="w-5 h-5"></i>
+              </div>
+              <span class="font-medium text-sm text-plum">Threads</span>
+              <span class="text-xs text-plumSoft">@celestialyarns</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/celestialyarns_" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-mint/80 hover:bg-petal/35 border border-stoneWarm hover:border-orchid transition flex flex-col items-center gap-2 group">
+              <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-orchid shadow-sm group-hover:scale-105 transition">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </div>
+              <span class="font-medium text-sm text-plum">Instagram</span>
+              <span class="text-xs text-plumSoft">@celestialyarns_</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white/80 border-t border-stoneWarm mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-8 border-b border-stoneWarm/70">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div id="footerLogoContainer" class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center bg-mint border border-petal shrink-0">
+              <span class="font-editorial italic font-bold text-lg text-lavender">cy</span>
+            </div>
+            <span class="font-editorial text-2xl font-semibold text-plum">celestial yarn</span>
+          </div>
+          <p class="text-xs sm:text-sm text-plumSoft max-w-sm leading-relaxed">
+            Handmade crochet flowers, everlasting bouquets, knitted keepsakes, and thoughtful yarn crafts made with patience and care.
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <h3 class="font-editorial text-lg font-semibold text-plum">Explore</h3>
+          <ul class="space-y-1.5 text-plumSoft text-xs sm:text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-orchid transition">Home</button></li>
+            <li><button onclick="navigateTo('shop')" class="hover:text-orchid transition">Shop Collection</button></li>
+            <li><button onclick="navigateTo('story')" class="hover:text-orchid transition">Our Story</button></li>
+            <li><button onclick="navigateTo('gallery')" class="hover:text-orchid transition">Gallery & Videos</button></li>
+            <li><button onclick="navigateTo('custom')" class="hover:text-orchid transition">Custom Orders</button></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact & Social Buttons -->
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-editorial text-lg font-semibold text-plum">Connect With Us</h3>
+          <div class="flex flex-col gap-2">
+            <a href="https://wa.me/60178158867" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-mint hover:bg-petal/35 border border-stoneWarm text-xs sm:text-sm text-plum font-medium transition flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-4 h-4 text-orchid shrink-0"></i>
+              <span>WhatsApp: 0178158867</span>
+            </a>
+            <a href="https://www.threads.net/@celestialyarns" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-mint hover:bg-petal/35 border border-stoneWarm text-xs sm:text-sm text-plum font-medium transition flex items-center gap-2.5">
+              <i data-lucide="at-sign" class="w-4 h-4 text-lavender shrink-0"></i>
+              <span>Threads: celestialyarns</span>
+            </a>
+            <a href="https://www.instagram.com/celestialyarns_" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-mint hover:bg-petal/35 border border-stoneWarm text-xs sm:text-sm text-plum font-medium transition flex items-center gap-2.5">
+              <i data-lucide="instagram" class="w-4 h-4 text-orchid shrink-0"></i>
+              <span>Instagram: celestialyarns_</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-plumSoft">
+        <p>&copy; <span id="currentYear"></span> celestial yarn. All handmade creations crafted with love.</p>
+        <button onclick="handleOwnerButtonClick()" class="hover:text-lavender transition inline-flex items-center gap-1">
+          <i data-lucide="lock" class="w-3 h-3"></i> Owner Access
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Individual Product Detail Modal -->
+  <div id="productDetailModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-mint rounded-[2rem] border border-stoneWarm shadow-2xl overflow-hidden my-4">
+      <div class="flex items-center justify-between px-6 py-4 bg-white/80 border-b border-stoneWarm">
+        <span id="detailModalCategory" class="text-xs font-medium uppercase tracking-wider text-lavender">Category</span>
+        <div class="flex items-center gap-2">
+          <button id="detailModalEditBtn" class="owner-only hidden px-3.5 py-1.5 rounded-full bg-plum text-white text-xs font-medium hover:bg-lavender transition flex items-center gap-1">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Product
+          </button>
+          <button onclick="closeModal('productDetailModal')" class="p-2 rounded-full bg-mint hover:bg-petal/40 text-plum transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="productDetailBody" class="p-6 sm:p-8 space-y-8">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Owner Password Unlock Modal -->
+  <div id="ownerPasswordModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-[1.75rem] border border-stoneWarm p-6 sm:p-8 shadow-xl space-y-5">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 mx-auto rounded-full bg-lavender/15 text-lavender flex items-center justify-center">
+          <i data-lucide="key-round" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-editorial text-2xl font-semibold text-plum">Owner Edit Mode</h3>
+        <p class="text-xs text-plumSoft">Enter your owner password to upload photos, videos, and update prices or products.</p>
+      </div>
+      <form onsubmit="verifyOwnerPassword(event)" class="space-y-4">
+        <input type="password" id="ownerPasswordInput" placeholder="Enter password" required class="w-full px-4 py-3 rounded-xl bg-mint/60 border border-stoneWarm focus:border-orchid focus:outline-none text-center tracking-widest text-plum" />
+        <p id="ownerPasswordError" class="hidden text-xs text-center text-red-600 font-medium">Incorrect password. Please try again.</p>
+        <div class="flex gap-2.5">
+          <button type="button" onclick="closeModal('ownerPasswordModal')" class="w-1/2 py-2.5 rounded-full border border-stoneWarm text-xs font-medium text-plumSoft hover:bg-mint transition">Cancel</button>
+          <button type="submit" class="w-1/2 py-2.5 rounded-full bg-orchid hover:bg-lavender text-white text-xs font-medium transition">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Owner Product Add / Edit Modal -->
+  <div id="productFormModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-2xl mx-auto bg-white rounded-[2rem] border border-stoneWarm shadow-2xl overflow-hidden my-4">
+      <div class="px-6 py-4 bg-mint border-b border-stoneWarm flex items-center justify-between">
+        <h3 id="productFormModalTitle" class="font-editorial text-2xl font-semibold text-plum">Edit Product</h3>
+        <button onclick="closeModal('productFormModal')" class="p-2 rounded-full bg-white hover:bg-petal/40 text-plum transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="productEditorForm" onsubmit="saveProductForm(event)" class="p-6 space-y-5 text-sm">
+        <input type="hidden" id="editProdId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-medium text-plum mb-1">Product Name *</label>
+            <input type="text" id="editProdName" required class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-medium text-plum mb-1">Category *</label>
+            <select id="editProdCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none">
+              <option value="Crochet Flowers">Crochet Flowers</option>
+              <option value="Crochet Flower Bouquets">Crochet Flower Bouquets</option>
+              <option value="Handmade Yarn Crafts">Handmade Yarn Crafts</option>
+              <option value="Knitting Products">Knitting Products</option>
+              <option value="Handmade Gifts">Handmade Gifts</option>
+              <option value="Customised Orders">Customised Orders</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-medium text-plum mb-1">Price (e.g. RM 35.00) *</label>
+            <input type="text" id="editProdPrice" required class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-medium text-plum mb-1">Availability Status</label>
+            <select id="editProdStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none">
+              <option value="Available">Available</option>
+              <option value="Made to Order">Made to Order</option>
+              <option value="Sold Out">Sold Out</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-medium text-plum mb-1">Short Description</label>
+          <input type="text" id="editProdShortDesc" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-medium text-plum mb-1">Detailed Description</label>
+          <textarea id="editProdFullDesc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-medium text-plum mb-1">Available Colours / Variations (comma separated)</label>
+            <input type="text" id="editProdColors" placeholder="e.g. Pink, Lavender, Cream" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-medium text-plum mb-1">Dimensions / Size (optional)</label>
+            <input type="text" id="editProdDimensions" placeholder="e.g. Approx. 28cm height" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-medium text-plum mb-1">Customisation Options Note</label>
+          <input type="text" id="editProdCustomNote" placeholder="e.g. Custom wrapping paper & ribbon colours available upon request" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm focus:border-orchid focus:outline-none" />
+        </div>
+
+        <!-- Toggles -->
+        <div class="flex flex-wrap gap-6 pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="editProdFeatured" class="rounded text-orchid focus:ring-orchid" />
+            <span class="text-plum font-medium">Show in Featured Creations</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="editProdBestSeller" class="rounded text-lavender focus:ring-lavender" />
+            <span class="text-plum font-medium">Show in Best-Selling Pieces</span>
+          </label>
+        </div>
+
+        <!-- Original Product Photos Upload -->
+        <div class="p-4 rounded-2xl bg-mint/50 border border-stoneWarm space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="font-medium text-plum">Original Product Photographs (Multiple allowed)</label>
+            <label class="cursor-pointer px-3.5 py-1.5 rounded-full bg-orchid text-white text-xs font-medium hover:bg-lavender transition">
+              + Upload Photos
+              <input type="file" accept="image/*" multiple onchange="handleProductPhotosUpload(event)" class="hidden" />
+            </label>
+          </div>
+          <div id="editProdPhotosPreview" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Original Product Video Upload -->
+        <div class="p-4 rounded-2xl bg-mint/50 border border-stoneWarm space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="font-medium text-plum">Original Product Video (Optional)</label>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer px-3.5 py-1.5 rounded-full bg-lavender text-white text-xs font-medium hover:bg-orchid transition">
+                + Upload Video
+                <input type="file" accept="video/*" onchange="handleProductVideoUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="removeEditingProductVideo()" id="removeEditVideoBtn" class="hidden px-2.5 py-1.5 rounded-full bg-red-100 text-red-700 text-xs">Remove</button>
+            </div>
+          </div>
+          <div id="editProdVideoPreview"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-stoneWarm">
+          <button type="button" id="deleteProdBtn" onclick="deleteCurrentEditingProduct()" class="px-4 py-2.5 rounded-full bg-red-50 hover:bg-red-100 text-red-600 text-xs font-medium transition">
+            Delete Product
+          </button>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="closeModal('productFormModal')" class="px-5 py-2.5 rounded-full border border-stoneWarm text-xs font-medium text-plumSoft hover:bg-mint transition">Cancel</button>
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-orchid hover:bg-lavender text-white text-xs font-medium shadow-sm transition">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Owner Logo Upload Modal -->
+  <div id="logoModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-[1.75rem] border border-stoneWarm p-6 space-y-5 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-2xl font-semibold text-plum">Upload Brand Logo</h3>
+        <button onclick="closeModal('logoModal')" class="p-1.5 rounded-full bg-mint text-plum"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex flex-col items-center gap-4">
+        <div id="logoModalPreview" class="w-28 h-28 rounded-full overflow-hidden border-2 border-dashed border-lavender bg-mint flex items-center justify-center">
+          <span class="font-editorial italic text-3xl text-lavender">cy</span>
+        </div>
+        <label class="cursor-pointer px-5 py-2.5 rounded-full bg-orchid hover:bg-lavender text-white text-xs font-medium transition">
+          Choose Logo Image from Device
+          <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden" />
+        </label>
+        <button type="button" onclick="resetLogo()" class="text-xs text-plumSoft hover:underline">Reset to default 'cy' monogram</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Owner Hero Editor Modal -->
+  <div id="heroModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm overflow-y-auto p-4">
+    <div class="max-w-lg mx-auto bg-white rounded-[1.75rem] border border-stoneWarm p-6 space-y-5 shadow-xl my-8">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-2xl font-semibold text-plum">Edit Hero Section</h3>
+        <button onclick="closeModal('heroModal')" class="p-1.5 rounded-full bg-mint text-plum"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="saveHeroSettings(event)" class="space-y-4 text-sm">
+        <div>
+          <label class="block font-medium text-plum mb-1">Hero Headline</label>
+          <input type="text" id="heroHeadlineInput" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm" />
+        </div>
+        <div>
+          <label class="block font-medium text-plum mb-1">Hero Introduction Text</label>
+          <textarea id="heroIntroInput" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm"></textarea>
+        </div>
+        <div class="p-4 rounded-2xl bg-mint/50 border border-stoneWarm space-y-3">
+          <label class="block font-medium text-plum">Hero Original Photo or Video</label>
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer px-4 py-2 rounded-full bg-orchid text-white text-xs font-medium hover:bg-lavender transition">
+              Upload Hero Photo / Video
+              <input type="file" accept="image/*,video/*" onchange="handleHeroMediaUpload(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="clearHeroMedia()" class="px-3.5 py-2 rounded-full bg-white border border-stoneWarm text-xs text-plumSoft">Clear Media</button>
+          </div>
+          <div id="heroModalMediaPreview" class="pt-2"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('heroModal')" class="px-4 py-2 rounded-full border border-stoneWarm text-xs">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-orchid text-white text-xs font-medium">Save Hero</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Owner Story Editor Modal -->
+  <div id="storyModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm overflow-y-auto p-4">
+    <div class="max-w-xl mx-auto bg-white rounded-[1.75rem] border border-stoneWarm p-6 space-y-4 shadow-xl my-8">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-2xl font-semibold text-plum">Edit Our Story & Photos</h3>
+        <button onclick="closeModal('storyModal')" class="p-1.5 rounded-full bg-mint text-plum"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="saveStorySettings(event)" class="space-y-4 text-sm">
+        <div>
+          <label class="block font-medium text-plum mb-1">Story Heading</label>
+          <input type="text" id="editStoryTitle" class="w-full px-3.5 py-2 rounded-xl bg-mint/40 border border-stoneWarm" />
+        </div>
+        <div>
+          <label class="block font-medium text-plum mb-1">Paragraph 1</label>
+          <textarea id="editStoryP1" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-mint/40 border border-stoneWarm"></textarea>
+        </div>
+        <div>
+          <label class="block font-medium text-plum mb-1">Paragraph 2</label>
+          <textarea id="editStoryP2" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-mint/40 border border-stoneWarm"></textarea>
+        </div>
+        <div>
+          <label class="block font-medium text-plum mb-1">Paragraph 3</label>
+          <textarea id="editStoryP3" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-mint/40 border border-stoneWarm"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="p-3 rounded-xl bg-mint/50 border border-stoneWarm">
+            <span class="block text-xs font-medium text-plum mb-2">Crafting Process Photo</span>
+            <label class="cursor-pointer inline-block px-3 py-1.5 rounded-full bg-lavender text-white text-xs">
+              Upload Photo 1
+              <input type="file" accept="image/*" onchange="handleStoryPhotoUpload(event, 1)" class="hidden" />
+            </label>
+          </div>
+          <div class="p-3 rounded-xl bg-mint/50 border border-stoneWarm">
+            <span class="block text-xs font-medium text-plum mb-2">Finished Creations Photo</span>
+            <label class="cursor-pointer inline-block px-3 py-1.5 rounded-full bg-orchid text-white text-xs">
+              Upload Photo 2
+              <input type="file" accept="image/*" onchange="handleStoryPhotoUpload(event, 2)" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('storyModal')" class="px-4 py-2 rounded-full border border-stoneWarm text-xs">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-orchid text-white text-xs font-medium">Save Story</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Owner Add Gallery Media Modal -->
+  <div id="galleryModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-[1.75rem] border border-stoneWarm p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-2xl font-semibold text-plum">Add Gallery Photo or Video</h3>
+        <button onclick="closeModal('galleryModal')" class="p-1.5 rounded-full bg-mint text-plum"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="saveNewGalleryItem(event)" class="space-y-4 text-sm">
+        <div>
+          <label class="block font-medium text-plum mb-1">Gallery Section *</label>
+          <select id="newGalleryCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm">
+            <option value="Finished Crochet Products">Finished Crochet Products</option>
+            <option value="Handmade Flower Arrangements">Handmade Flower Arrangements</option>
+            <option value="Yarn Textures & Details">Yarn Textures & Details</option>
+            <option value="Product Showcase Videos">Product Showcase Videos</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-medium text-plum mb-1">Caption / Title</label>
+          <input type="text" id="newGalleryCaption" placeholder="e.g., Pastel tulip bouquet detail" class="w-full px-3.5 py-2.5 rounded-xl bg-mint/40 border border-stoneWarm" />
+        </div>
+        <div class="p-4 rounded-xl bg-mint/50 border border-dashed border-lavender text-center space-y-2">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-orchid text-white text-xs font-medium">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Select Photo or Video File
+            <input type="file" accept="image/*,video/*" required onchange="previewNewGalleryFile(event)" class="hidden" />
+          </label>
+          <p id="newGalleryFileStatus" class="text-xs text-plumSoft">No file selected yet</p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('galleryModal')" class="px-4 py-2 rounded-full border border-stoneWarm text-xs">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-orchid text-white text-xs font-medium">Add to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Full-Screen Image Lightbox -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-plum/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModal('lightboxModal')">
+    <button onclick="closeModal('lightboxModal')" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-4xl max-h-[88vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Enlarged handmade product" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="text-white/90 text-sm font-medium text-center"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-full bg-plum text-white text-xs sm:text-sm shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-petal"></i>
+    <span id="toastMessage">Saved!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & INDEXEDDB PERSISTENCE (Supports High-Res Real Photos & Videos)
+    // =========================================================================
+    const DB_NAME = 'CelestialYarnBoutiqueDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'siteState';
+
+    const CATEGORIES = [
+      'All',
+      'Crochet Flowers',
+      'Crochet Flower Bouquets',
+      'Handmade Yarn Crafts',
+      'Knitting Products',
+      'Handmade Gifts',
+      'Customised Orders'
+    ];
+
+    const GALLERY_CATEGORIES = [
+      'All Media',
+      'Finished Crochet Products',
+      'Handmade Flower Arrangements',
+      'Yarn Textures & Details',
+      'Product Showcase Videos'
+    ];
+
+    const DEFAULT_STATE = {
+      logoUrl: '',
+      hero: {
+        headline: 'Handmade with Love, Crafted to Last',
+        intro: 'Welcome to celestial yarn — a cosy corner for everlasting crochet flower bouquets, delicate yarn crafts, and heartfelt knitted keepsakes made stitch by stitch with patience and care.',
+        mediaType: '', // 'image' | 'video' | ''
+        mediaUrl: ''
+      },
+      story: {
+        title: 'Crafted Slowly, Shared Warmly',
+        para1: 'celestial yarn began with a simple love for quiet afternoons, soft skeins of yarn, and the joy of turning a single thread into something comforting and lasting. What started as small handmade gifts for loved ones blossomed into a personal studio dedicated to crochet florals, cosy knitwear, and bespoke yarn creations.',
+        para2: 'Unlike factory-made items, every piece here takes hours of steady handwork, patience, and close attention to texture and shape. Whether it is a single crocheted stem or a full custom bouquet, each stitch carries warmth and care meant to be treasured for years.',
+        para3: 'Thank you for supporting independent handmade craft and allowing celestial yarn to be part of your thoughtful gifts and everyday moments.',
+        photo1: '',
+        photo2: ''
+      },
+      products: [
+        {
+          id: 'prod-1',
+          name: '[Crochet Flower — Edit Product Name]',
+          category: 'Crochet Flowers',
+          price: 'RM 0.00',
+          status: 'Available',
+          shortDesc: '[Add short description of your handmade crochet flower]',
+          fullDesc: '[Click Edit Product in Owner Mode to add your detailed product description, yarn material notes, and care tips.]',
+          colors: ['Petal Pink', 'Soft Lavender', 'Cream'],
+          dimensions: '',
+          customNote: 'Custom stem colours and wrapping available upon request.',
+          featured: true,
+          bestSeller: true,
+          photos: [],
+          video: ''
+        },
+        {
+          id: 'prod-2',
+          name: '[Crochet Flower Bouquet — Edit Product Name]',
+          category: 'Crochet Flower Bouquets',
+          price: 'RM 0.00',
+          status: 'Made to Order',
+          shortDesc: '[Add short description of your everlasting flower bouquet]',
+          fullDesc: '[Click Edit Product in Owner Mode to describe the blooms included in this bouquet, wrapping style, and gifting occasions.]',
+          colors: ['Pastel Pink & White', 'Lavender & Mint'],
+          dimensions: '',
+          customNote: 'Choice of bouquet size, flower mix, and gift card message.',
+          featured: true,
+          bestSeller: true,
+          photos: [],
+          video: ''
+        },
+        {
+          id: 'prod-3',
+          name: '[Handmade Yarn Craft — Edit Product Name]',
+          category: 'Handmade Yarn Crafts',
+          price: 'RM 0.00',
+          status: 'Available',
+          shortDesc: '[Add short description of your handmade yarn accessory or charm]',
+          fullDesc: '[Click Edit Product in Owner Mode to share the story and details behind this handmade yarn piece.]',
+          colors: ['Soft Mint', 'Orchid Mauve'],
+          dimensions: '',
+          customNote: 'Personalised colour combinations welcome.',
+          featured: true,
+          bestSeller: false,
+          photos: [],
+          video: ''
+        },
+        {
+          id: 'prod-4',
+          name: '[Knitting Product — Edit Product Name]',
+          category: 'Knitting Products',
+          price: 'RM 0.00',
+          status: 'Made to Order',
+          shortDesc: '[Add short description of your knitted piece]',
+          fullDesc: '[Click Edit Product in Owner Mode to add details about yarn softness, stitch pattern, and sizing.]',
+          colors: ['Warm Stone', 'Petal Pink'],
+          dimensions: '',
+          customNote: 'Custom sizing and yarn shades available.',
+          featured: false,
+          bestSeller: true,
+          photos: [],
+          video: ''
+        },
+        {
+          id: 'prod-5',
+          name: '[Handmade Gift Set — Edit Product Name]',
+          category: 'Handmade Gifts',
+          price: 'RM 0.00',
+          status: 'Available',
+          shortDesc: '[Add short description of your curated handmade gift]',
+          fullDesc: '[Click Edit Product in Owner Mode to list what is included in this handmade gift set.]',
+          colors: ['Assorted Pastels'],
+          dimensions: '',
+          customNote: 'Includes complimentary handwritten gift note.',
+          featured: false,
+          bestSeller: false,
+          photos: [],
+          video: ''
+        },
+        {
+          id: 'prod-6',
+          name: '[Customised Order — Edit Product Name]',
+          category: 'Customised Orders',
+          price: 'RM 0.00',
+          status: 'Made to Order',
+          shortDesc: '[Add short description for bespoke made-to-order requests]',
+          fullDesc: '[Click Edit Product in Owner Mode to outline lead times and customisation options.]',
+          colors: ['Custom Palette'],
+          dimensions: '',
+          customNote: 'Message us on WhatsApp to design your custom piece together.',
+          featured: false,
+          bestSeller: false,
+          photos: [],
+          video: ''
+        }
+      ],
+      gallery: [
+        { id: 'gal-1', category: 'Finished Crochet Products', caption: 'Upload Finished Crochet Product Photo', mediaType: 'placeholder', mediaUrl: '' },
+        { id: 'gal-2', category: 'Handmade Flower Arrangements', caption: 'Upload Handmade Flower Arrangement Photo', mediaType: 'placeholder', mediaUrl: '' },
+        { id: 'gal-3', category: 'Yarn Textures & Details', caption: 'Upload Yarn Texture Close-Up Photo', mediaType: 'placeholder', mediaUrl: '' },
+        { id: 'gal-4', category: 'Product Showcase Videos', caption: 'Upload Product Showcase Video', mediaType: 'video-placeholder', mediaUrl: '' }
+      ]
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let isOwnerUnlocked = false;
+    let activeShopCategory = 'All';
+    let activeGalleryCategory = 'All Media';
+
+    // Temporary editing buffers for modals
+    let tempProductPhotos = [];
+    let tempProductVideo = '';
+    let tempNewGalleryFile = null;
+
+    // IndexedDB Helper
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function loadStateFromDB() {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get('boutiqueData');
+          req.onsuccess = () => {
+            if (req.result) {
+              appState = { ...DEFAULT_STATE, ...req.result };
+            }
+            resolve();
+          };
+          req.onerror = () => resolve();
+        });
+      } catch (err) {
+        const fallback = localStorage.getItem('celestial_yarn_state');
+        if (fallback) {
+          try { appState = JSON.parse(fallback); } catch (e) {}
+        }
+      }
+    }
+
+    async function persistState() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(appState, 'boutiqueData');
+      } catch (err) {
+        try {
+          localStorage.setItem('celestial_yarn_state', JSON.stringify(appState));
+        } catch (e) {
+          showToast('Storage full: please use Backup JSON to save large media.');
+        }
+      }
+    }
+
+    // Read uploaded File as DataURL
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 2. NAVIGATION & UI HELPERS
+    // =========================================================================
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.add('border-orchid', 'text-orchid');
+          btn.classList.remove('border-transparent');
+        } else {
+          btn.classList.remove('border-orchid', 'text-orchid');
+          btn.classList.add('border-transparent');
+        }
+      });
+
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 3. OWNER EDIT MODE (Password: 121123)
+    // =========================================================================
+    function handleOwnerButtonClick() {
+      if (isOwnerUnlocked) {
+        showToast('Owner Studio is already unlocked at the top bar.');
+      } else {
+        document.getElementById('ownerPasswordInput').value = '';
+        document.getElementById('ownerPasswordError').classList.add('hidden');
+        document.getElementById('ownerPasswordModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('ownerPasswordInput').focus(), 100);
+      }
+    }
+
+    function verifyOwnerPassword(e) {
+      e.preventDefault();
+      const val = document.getElementById('ownerPasswordInput').value.trim();
+      if (val === '121123') {
+        isOwnerUnlocked = true;
+        closeModal('ownerPasswordModal');
+        updateOwnerUI();
+        showToast('Welcome back! Owner Edit Mode unlocked.');
+      } else {
+        document.getElementById('ownerPasswordError').classList.remove('hidden');
+      }
+    }
+
+    function lockOwnerMode() {
+      isOwnerUnlocked = false;
+      updateOwnerUI();
+      showToast('Owner Edit Mode locked.');
+    }
+
+    function updateOwnerUI() {
+      const toolbar = document.getElementById('ownerToolbar');
+      const headerBtnText = document.getElementById('headerOwnerBtnText');
+      const ownerElements = document.querySelectorAll('.owner-only');
+
+      if (isOwnerUnlocked) {
+        toolbar.classList.remove('hidden');
+        headerBtnText.textContent = 'Owner Unlocked';
+        ownerElements.forEach(el => el.classList.remove('hidden'));
+      } else {
+        toolbar.classList.add('hidden');
+        headerBtnText.textContent = 'Owner Edit';
+        ownerElements.forEach(el => el.classList.add('hidden'));
+      }
+      renderAll();
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS (Strict No-Stock / Original Media Only)
+    // =========================================================================
+    function renderLogos() {
+      const containers = ['navLogoContainer', 'contactLogoContainer', 'footerLogoContainer', 'logoModalPreview'];
+      containers.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (appState.logoUrl) {
+          el.innerHTML = `<img src="${appState.logoUrl}" alt="celestial yarn logo" class="w-full h-full object-cover" />`;
+        } else {
+          const sizeClass = id === 'contactLogoContainer' || id === 'logoModalPreview' ? 'text-3xl' : 'text-xl';
+          el.innerHTML = `<span class="font-editorial italic font-bold ${sizeClass} text-lavender">cy</span>`;
+        }
+      });
+    }
+
+    function renderHero() {
+      document.getElementById('heroHeadline').textContent = appState.hero.headline;
+      document.getElementById('heroIntro').textContent = appState.hero.intro;
+      const container = document.getElementById('heroMediaContainer');
+
+      if (appState.hero.mediaUrl && appState.hero.mediaType === 'video') {
+        container.innerHTML = `
+          <video src="${appState.hero.mediaUrl}" controls playsinline class="w-full h-full object-cover rounded-[1.5rem]"></video>
+        `;
+      } else if (appState.hero.mediaUrl && appState.hero.mediaType === 'image') {
+        container.innerHTML = `
+          <img src="${appState.hero.mediaUrl}" alt="celestial yarn handmade showcase" class="w-full h-full object-cover rounded-[1.5rem]" />
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="media-placeholder w-full h-full rounded-[1.5rem] flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div class="w-14 h-14 rounded-full bg-white/85 flex items-center justify-center text-lavender shadow-sm">
+              <i data-lucide="camera" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl font-semibold text-plum">Upload Hero Product Photo or Video</p>
+              <p class="text-xs text-plumSoft max-w-xs mx-auto mt-1">Showcase your signature crochet bouquet or crafting reel here via Owner Edit.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function createProductCardHTML(product) {
+      const hasPhoto = product.photos && product.photos.length > 0;
+      const statusColors = {
+        'Available': 'bg-mint text-plum border-stoneWarm',
+        'Made to Order': 'bg-petal/45 text-plum border-petal',
+        'Sold Out': 'bg-stoneWarm text-plumSoft border-stoneWarm'
+      };
+      const badgeClass = statusColors[product.status] || statusColors['Available'];
+
+      return `
+        <article class="boutique-card rounded-[1.75rem] overflow-hidden flex flex-col justify-between group">
+          <div>
+            <!-- Product Photo Slot -->
+            <div onclick="openProductDetail('${product.id}')" class="cursor-pointer relative aspect-[4/4] w-full overflow-hidden bg-mint/50">
+              ${hasPhoto
+                ? `<img src="${product.photos[0]}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+                : `<div class="media-placeholder w-full h-full flex flex-col items-center justify-center p-5 text-center space-y-2">
+                    <div class="w-11 h-11 rounded-full bg-white/90 flex items-center justify-center text-lavender">
+                      <i data-lucide="camera" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs font-medium text-plum">Upload Product Photo</span>
+                    <span class="text-[11px] text-plumSoft">${product.category}</span>
+                  </div>`
+              }
+              <!-- Status Badge -->
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-medium border ${badgeClass} shadow-sm">
+                ${product.status}
+              </span>
+              ${product.video ? `
+                <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 rounded-full bg-plum/80 text-white text-[10px] flex items-center gap-1">
+                  <i data-lucide="play" class="w-3 h-3"></i> Video
+                </span>` : ''}
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-5 space-y-2">
+              <span class="text-[11px] uppercase tracking-wider text-lavender font-semibold">${product.category}</span>
+              <h3 onclick="openProductDetail('${product.id}')" class="cursor-pointer font-editorial text-2xl font-semibold text-plum group-hover:text-orchid transition leading-snug">
+                ${product.name}
+              </h3>
+              <p class="text-base font-semibold text-orchid">${product.price}</p>
+              <p class="text-xs sm:text-sm text-plumSoft line-clamp-2 leading-relaxed">
+                ${product.shortDesc}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+            <button onclick="openProductDetail('${product.id}')" class="flex-1 py-2.5 px-4 rounded-full bg-mint hover:bg-petal/45 border border-stoneWarm text-plum text-xs font-medium transition">
+              View Details
+            </button>
+            <button onclick="openProductFormModal('${product.id}')" class="owner-only ${isOwnerUnlocked ? '' : 'hidden'} py-2.5 px-3.5 rounded-full bg-plum hover:bg-lavender text-white text-xs font-medium transition flex items-center gap-1">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeSections() {
+      const featured = appState.products.filter(p => p.featured);
+      const bestSellers = appState.products.filter(p => p.bestSeller);
+
+      document.getElementById('homeFeaturedGrid').innerHTML = featured.length
+        ? featured.map(createProductCardHTML).join('')
+        : '<p class="text-sm text-plumSoft col-span-full">Mark products as Featured in Owner Mode to display them here.</p>';
+
+      document.getElementById('homeBestSellerGrid').innerHTML = bestSellers.length
+        ? bestSellers.map(createProductCardHTML).join('')
+        : '<p class="text-sm text-plumSoft col-span-full">Mark products as Best-Selling in Owner Mode to display them here.</p>';
+
+      // Home Gallery Preview Strip (up to 4 items)
+      const previewItems = appState.gallery.slice(0, 4);
+      document.getElementById('homeGalleryStrip').innerHTML = previewItems.map(item => `
+        <div onclick="navigateTo('gallery')" class="cursor-pointer aspect-square rounded-2xl overflow-hidden border border-stoneWarm bg-white/70 relative group">
+          ${item.mediaUrl && item.mediaType === 'image'
+            ? `<img src="${item.mediaUrl}" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
+            : item.mediaUrl && item.mediaType === 'video'
+            ? `<video src="${item.mediaUrl}" muted playsinline class="w-full h-full object-cover"></video>`
+            : `<div class="media-placeholder w-full h-full flex flex-col items-center justify-center p-4 text-center">
+                <i data-lucide="${item.mediaType === 'video-placeholder' ? 'video' : 'image'}" class="w-5 h-5 text-lavender mb-1.5"></i>
+                <span class="text-[11px] text-plumSoft">${item.caption}</span>
+              </div>`
+          }
+        </div>
+      `).join('');
+    }
+
+    function renderShop() {
+      // Category Pills
+      document.getElementById('shopCategoryPills').innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeShopCategory;
+        return `
+          <button onclick="setShopCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition border ${
+            active
+              ? 'bg-orchid text-white border-orchid shadow-sm'
+              : 'bg-white/80 text-plum border-stoneWarm hover:border-petal'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = activeShopCategory === 'All'
+        ? appState.products
+        : appState.products.filter(p => p.category === activeShopCategory);
+
+      document.getElementById('shopProductsGrid').innerHTML = filtered.length
+        ? filtered.map(createProductCardHTML).join('')
+        : `<div class="col-span-full text-center py-12 text-plumSoft">No products listed in this category yet.</div>`;
+    }
+
+    function setShopCategory(cat) {
+      activeShopCategory = cat;
+      renderShop();
+      lucide.createIcons();
+    }
+
+    function renderStory() {
+      document.getElementById('storyTitle').textContent = appState.story.title;
+      document.getElementById('storyPara1').textContent = appState.story.para1;
+      document.getElementById('storyPara2').textContent = appState.story.para2;
+      document.getElementById('storyPara3').textContent = appState.story.para3;
+
+      const p1 = document.getElementById('storyPhoto1Container');
+      const p2 = document.getElementById('storyPhoto2Container');
+
+      p1.innerHTML = appState.story.photo1
+        ? `<img src="${appState.story.photo1}" alt="Crafting process" class="w-full h-full object-cover" />`
+        : `<div class="media-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center">
+            <i data-lucide="scissors" class="w-6 h-6 text-lavender mb-2"></i>
+            <span class="text-xs font-medium text-plum">Upload Crafting Process Photo</span>
+          </div>`;
+
+      p2.innerHTML = appState.story.photo2
+        ? `<img src="${appState.story.photo2}" alt="Finished handmade creations" class="w-full h-full object-cover" />`
+        : `<div class="media-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center">
+            <i data-lucide="flower-2" class="w-6 h-6 text-orchid mb-2"></i>
+            <span class="text-xs font-medium text-plum">Upload Finished Creations Photo</span>
+          </div>`;
+    }
+
+    function renderGallery() {
+      document.getElementById('galleryFilterPills').innerHTML = GALLERY_CATEGORIES.map(cat => {
+        const active = cat === activeGalleryCategory;
+        return `
+          <button onclick="setGalleryCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition border ${
+            active
+              ? 'bg-lavender text-white border-lavender shadow-sm'
+              : 'bg-white/80 text-plum border-stoneWarm hover:border-petal'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const items = activeGalleryCategory === 'All Media'
+        ? appState.gallery
+        : appState.gallery.filter(g => g.category === activeGalleryCategory);
+
+      document.getElementById('galleryGrid').innerHTML = items.map(item => `
+        <div class="break-inside-avoid boutique-card rounded-[1.5rem] overflow-hidden p-3 space-y-2.5 relative">
+          ${item.mediaUrl && item.mediaType === 'image'
+            ? `<img src="${item.mediaUrl}" alt="${item.caption}" onclick="openLightbox('${item.mediaUrl}', '${escapeQuotes(item.caption)}')" class="cursor-zoom-in w-full h-auto rounded-xl object-cover" />`
+            : item.mediaUrl && item.mediaType === 'video'
+            ? `<video src="${item.mediaUrl}" controls playsinline class="w-full rounded-xl bg-black/5"></video>`
+            : `<div class="media-placeholder aspect-[4/3] w-full rounded-xl flex flex-col items-center justify-center p-6 text-center space-y-2">
+                <i data-lucide="${item.mediaType === 'video-placeholder' ? 'video' : 'camera'}" class="w-6 h-6 text-lavender"></i>
+                <span class="text-xs font-medium text-plum">${item.caption}</span>
+                <span class="text-[11px] text-plumSoft">${item.category}</span>
+              </div>`
+          }
+          <div class="flex items-center justify-between gap-2 px-1">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-lavender font-semibold">${item.category}</span>
+              <p class="text-xs font-medium text-plum">${item.caption}</p>
+            </div>
+            <button onclick="deleteGalleryItem('${item.id}')" class="owner-only ${isOwnerUnlocked ? '' : 'hidden'} p-1.5 rounded-full bg-red-50 text-red-600 hover:bg-red-100" title="Delete media">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setGalleryCategory(cat) {
+      activeGalleryCategory = cat;
+      renderGallery();
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderLogos();
+      renderHero();
+      renderHomeSections();
+      renderShop();
+      renderStory();
+      renderGallery();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. INDIVIDUAL PRODUCT DETAIL VIEW & WHATSAPP ORDERING
+    // =========================================================================
+    let selectedDetailColor = '';
+
+    function openProductDetail(productId) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product) return;
+
+      selectedDetailColor = (product.colors && product.colors.length) ? product.colors[0] : 'Standard';
+      document.getElementById('detailModalCategory').textContent = product.category;
+
+      const editBtn = document.getElementById('detailModalEditBtn');
+      editBtn.onclick = () => {
+        closeModal('productDetailModal');
+        openProductFormModal(product.id);
+      };
+
+      const hasPhotos = product.photos && product.photos.length > 0;
+      const related = appState.products.filter(p => p.id !== product.id).slice(0, 3);
+
+      document.getElementById('productDetailBody').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Multi-Photo Gallery & Video -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="aspect-square w-full rounded-2xl overflow-hidden bg-white border border-stoneWarm relative">
+              ${hasPhotos
+                ? `<img id="detailMainImg" src="${product.photos[0]}" alt="${product.name}" onclick="openLightbox(this.src, '${escapeQuotes(product.name)}')" class="cursor-zoom-in w-full h-full object-cover" />`
+                : `<div class="media-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2">
+                    <i data-lucide="camera" class="w-8 h-8 text-lavender"></i>
+                    <p class="font-medium text-sm text-plum">Upload Product Photos in Owner Mode</p>
+                  </div>`
+              }
+            </div>
+
+            ${hasPhotos && product.photos.length > 1 ? `
+              <div class="flex gap-2.5 overflow-x-auto pb-1">
+                ${product.photos.map((src, idx) => `
+                  <button onclick="document.getElementById('detailMainImg').src='${src}'" class="w-16 h-16 rounded-xl overflow-hidden border-2 border-stoneWarm hover:border-orchid shrink-0">
+                    <img src="${src}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${product.video ? `
+              <div class="space-y-1.5 pt-2">
+                <span class="text-xs font-medium text-plumSoft flex items-center gap-1.5"><i data-lucide="video" class="w-3.5 h-3.5 text-orchid"></i> Product Video Showcase</span>
+                <video src="${product.video}" controls playsinline class="w-full rounded-2xl border border-stoneWarm"></video>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Right: Product Details & WhatsApp Order -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-petal/45 text-plum">${product.status}</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-plum">${product.name}</h2>
+              <p class="text-2xl font-semibold text-orchid">${product.price}</p>
+            </div>
+
+            <p class="text-sm text-plumSoft leading-relaxed">${product.fullDesc || product.shortDesc}</p>
+
+            <!-- Colours / Variations -->
+            ${product.colors && product.colors.length ? `
+              <div class="space-y-2">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-plum">Select Colour / Variation</span>
+                <div class="flex flex-wrap gap-2" id="detailColorOptions">
+                  ${product.colors.map((c, i) => `
+                    <button type="button" onclick="selectDetailVariant(this, '${escapeQuotes(c)}')" class="detail-variant-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
+                      i === 0 ? 'bg-lavender text-white border-lavender' : 'bg-white text-plum border-stoneWarm hover:border-orchid'
+                    }">${c}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Dimensions if provided -->
+            ${product.dimensions ? `
+              <div class="p-3.5 rounded-xl bg-white/80 border border-stoneWarm text-xs">
+                <span class="font-semibold text-plum">Dimensions / Size:</span> <span class="text-plumSoft">${product.dimensions}</span>
+              </div>
+            ` : ''}
+
+            <!-- Customisation Note -->
+            ${product.customNote ? `
+              <div class="p-3.5 rounded-xl bg-petal/25 border border-petal/60 text-xs text-plum flex items-start gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-orchid shrink-0 mt-0.5"></i>
+                <span>${product.customNote}</span>
+              </div>
+            ` : ''}
+
+            <!-- Order Now via WhatsApp -->
+            <div class="pt-2 space-y-2.5">
+              <button onclick="orderProductViaWhatsApp('${product.id}')" class="w-full py-4 rounded-full bg-orchid hover:bg-lavender text-white font-medium text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                Order Now via WhatsApp
+              </button>
+              <p class="text-[11px] text-center text-plumSoft">Direct personal order confirmation with celestial yarn (0178158867)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        ${related.length ? `
+          <div class="pt-8 border-t border-stoneWarm space-y-4">
+            <h3 class="font-editorial text-2xl font-semibold text-plum">You May Also Love</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${related.map(r => `
+                <div onclick="openProductDetail('${r.id}')" class="cursor-pointer p-3 rounded-2xl bg-white/80 border border-stoneWarm hover:border-orchid transition flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-xl overflow-hidden bg-mint shrink-0 flex items-center justify-center">
+                    ${r.photos && r.photos.length
+                      ? `<img src="${r.photos[0]}" class="w-full h-full object-cover" />`
+                      : `<i data-lucide="camera" class="w-4 h-4 text-lavender"></i>`
+                    }
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-editorial font-semibold text-base text-plum truncate">${r.name}</p>
+                    <p class="text-xs text-orchid font-medium">${r.price}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('productDetailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function selectDetailVariant(btn, colorName) {
+      selectedDetailColor = colorName;
+      document.querySelectorAll('.detail-variant-btn').forEach(b => {
+        b.classList.remove('bg-lavender', 'text-white', 'border-lavender');
+        b.classList.add('bg-white', 'text-plum', 'border-stoneWarm');
+      });
+      btn.classList.remove('bg-white', 'text-plum', 'border-stoneWarm');
+      btn.classList.add('bg-lavender', 'text-white', 'border-lavender');
+    }
+
+    function orderProductViaWhatsApp(productId) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product) return;
+      const msg = `Hi celestial yarn! I would like to order:\n\n• Product: ${product.name}\n• Category: ${product.category}\n• Selected Colour/Variation: ${selectedDetailColor}\n• Price: ${product.price}\n\nPlease let me know the availability and next steps!`;
+      window.open(`https://wa.me/60178158867?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 6. OWNER PRODUCT EDITOR, HERO, LOGO, STORY & GALLERY HANDLERS
+    // =========================================================================
+    function openProductFormModal(productId = null) {
+      const isNew = !productId;
+      document.getElementById('productFormModalTitle').textContent = isNew ? 'Add New Product' : 'Edit Product';
+      document.getElementById('deleteProdBtn').classList.toggle('hidden', isNew);
+
+      if (isNew) {
+        document.getElementById('editProdId').value = '';
+        document.getElementById('editProdName').value = '';
+        document.getElementById('editProdCategory').value = 'Crochet Flowers';
+        document.getElementById('editProdPrice').value = 'RM ';
+        document.getElementById('editProdStatus').value = 'Available';
+        document.getElementById('editProdShortDesc').value = '';
+        document.getElementById('editProdFullDesc').value = '';
+        document.getElementById('editProdColors').value = '';
+        document.getElementById('editProdDimensions').value = '';
+        document.getElementById('editProdCustomNote').value = '';
+        document.getElementById('editProdFeatured').checked = false;
+        document.getElementById('editProdBestSeller').checked = false;
+        tempProductPhotos = [];
+        tempProductVideo = '';
+      } else {
+        const p = appState.products.find(item => item.id === productId);
+        if (!p) return;
+        document.getElementById('editProdId').value = p.id;
+        document.getElementById('editProdName').value = p.name;
+        document.getElementById('editProdCategory').value = p.category;
+        document.getElementById('editProdPrice').value = p.price;
+        document.getElementById('editProdStatus').value = p.status;
+        document.getElementById('editProdShortDesc').value = p.shortDesc;
+        document.getElementById('editProdFullDesc').value = p.fullDesc || '';
+        document.getElementById('editProdColors').value = (p.colors || []).join(', ');
+        document.getElementById('editProdDimensions').value = p.dimensions || '';
+        document.getElementById('editProdCustomNote').value = p.customNote || '';
+        document.getElementById('editProdFeatured').checked = !!p.featured;
+        document.getElementById('editProdBestSeller').checked = !!p.bestSeller;
+        tempProductPhotos = [...(p.photos || [])];
+        tempProductVideo = p.video || '';
+      }
+
+      renderEditingProductMediaPreviews();
+      document.getElementById('productFormModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function renderEditingProductMediaPreviews() {
+      const photosDiv = document.getElementById('editProdPhotosPreview');
+      photosDiv.innerHTML = tempProductPhotos.length
+        ? tempProductPhotos.map((src, index) => `
+            <div class="relative aspect-square rounded-xl overflow-hidden border border-stoneWarm">
+              <img src="${src}" class="w-full h-full object-cover" />
+              <button type="button" onclick="removeTempProductPhoto(${index})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs">×</button>
+            </div>
+          `).join('')
+        : '<p class="col-span-full text-xs text-plumSoft">No photos uploaded yet.</p>';
+
+      const videoDiv = document.getElementById('editProdVideoPreview');
+      const removeVideoBtn = document.getElementById('removeEditVideoBtn');
+      if (tempProductVideo) {
+        videoDiv.innerHTML = `<video src="${tempProductVideo}" controls playsinline class="w-full max-h-48 rounded-xl"></video>`;
+        removeVideoBtn.classList.remove('hidden');
+      } else {
+        videoDiv.innerHTML = '<p class="text-xs text-plumSoft">No product video uploaded.</p>';
+        removeVideoBtn.classList.add('hidden');
+      }
+    }
+
+    async function handleProductPhotosUpload(e) {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        const dataUrl = await fileToDataURL(file);
+        tempProductPhotos.push(dataUrl);
+      }
+      renderEditingProductMediaPreviews();
+    }
+
+    function removeTempProductPhoto(idx) {
+      tempProductPhotos.splice(idx, 1);
+      renderEditingProductMediaPreviews();
+    }
+
+    async function handleProductVideoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempProductVideo = await fileToDataURL(file);
+      renderEditingProductMediaPreviews();
+    }
+
+    function removeEditingProductVideo() {
+      tempProductVideo = '';
+      renderEditingProductMediaPreviews();
+    }
+
+    async function saveProductForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('editProdId').value;
+      const colorsRaw = document.getElementById('editProdColors').value;
+      const colorsArr = colorsRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+      const prodData = {
+        id: id || 'prod-' + Date.now(),
+        name: document.getElementById('editProdName').value.trim(),
+        category: document.getElementById('editProdCategory').value,
+        price: document.getElementById('editProdPrice').value.trim(),
+        status: document.getElementById('editProdStatus').value,
+        shortDesc: document.getElementById('editProdShortDesc').value.trim(),
+        fullDesc: document.getElementById('editProdFullDesc').value.trim(),
+        colors: colorsArr,
+        dimensions: document.getElementById('editProdDimensions').value.trim(),
+        customNote: document.getElementById('editProdCustomNote').value.trim(),
+        featured: document.getElementById('editProdFeatured').checked,
+        bestSeller: document.getElementById('editProdBestSeller').checked,
+        photos: [...tempProductPhotos],
+        video: tempProductVideo
+      };
+
+      if (id) {
+        const idx = appState.products.findIndex(p => p.id === id);
+        if (idx !== -1) appState.products[idx] = prodData;
+      } else {
+        appState.products.unshift(prodData);
+      }
+
+      await persistState();
+      closeModal('productFormModal');
+      renderAll();
+      showToast('Product saved successfully!');
+    }
+
+    async function deleteCurrentEditingProduct() {
+      const id = document.getElementById('editProdId').value;
+      if (!id) return;
+      appState.products = appState.products.filter(p => p.id !== id);
+      await persistState();
+      closeModal('productFormModal');
+      renderAll();
+      showToast('Product removed.');
+    }
+
+    // Logo Upload
+    function openLogoModal() {
+      renderLogos();
+      document.getElementById('logoModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    async function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      appState.logoUrl = await fileToDataURL(file);
+      await persistState();
+      renderLogos();
+      showToast('Brand logo updated!');
+    }
+
+    async function resetLogo() {
+      appState.logoUrl = '';
+      await persistState();
+      renderLogos();
+      showToast('Logo reset to monogram.');
+    }
+
+    // Hero Editor
+    function openHeroModal() {
+      document.getElementById('heroHeadlineInput').value = appState.hero.headline;
+      document.getElementById('heroIntroInput').value = appState.hero.intro;
+      updateHeroModalPreview();
+      document.getElementById('heroModal').classList.remove('hidden');
+    }
+
+    function updateHeroModalPreview() {
+      const box = document.getElementById('heroModalMediaPreview');
+      if (appState.hero.mediaUrl && appState.hero.mediaType === 'video') {
+        box.innerHTML = `<video src="${appState.hero.mediaUrl}" controls class="w-full max-h-44 rounded-xl"></video>`;
+      } else if (appState.hero.mediaUrl && appState.hero.mediaType === 'image') {
+        box.innerHTML = `<img src="${appState.hero.mediaUrl}" class="w-full max-h-44 object-cover rounded-xl" />`;
+      } else {
+        box.innerHTML = `<p class="text-xs text-plumSoft">Currently showing clean placeholder frame.</p>`;
+      }
+    }
+
+    async function handleHeroMediaUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/');
+      appState.hero.mediaType = isVideo ? 'video' : 'image';
+      appState.hero.mediaUrl = await fileToDataURL(file);
+      updateHeroModalPreview();
+    }
+
+    function clearHeroMedia() {
+      appState.hero.mediaType = '';
+      appState.hero.mediaUrl = '';
+      updateHeroModalPreview();
+    }
+
+    async function saveHeroSettings(e) {
+      e.preventDefault();
+      appState.hero.headline = document.getElementById('heroHeadlineInput').value.trim();
+      appState.hero.intro = document.getElementById('heroIntroInput').value.trim();
+      await persistState();
+      closeModal('heroModal');
+      renderHero();
+      lucide.createIcons();
+      showToast('Hero section updated!');
+    }
+
+    // Story Editor
+    function openStoryModal() {
+      document.getElementById('editStoryTitle').value = appState.story.title;
+      document.getElementById('editStoryP1').value = appState.story.para1;
+      document.getElementById('editStoryP2').value = appState.story.para2;
+      document.getElementById('editStoryP3').value = appState.story.para3;
+      document.getElementById('storyModal').classList.remove('hidden');
+    }
+
+    async function handleStoryPhotoUpload(e, slotNum) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const dataUrl = await fileToDataURL(file);
+      if (slotNum === 1) appState.story.photo1 = dataUrl;
+      if (slotNum === 2) appState.story.photo2 = dataUrl;
+      await persistState();
+      renderStory();
+      lucide.createIcons();
+      showToast(`Story photo ${slotNum} uploaded!`);
+    }
+
+    async function saveStorySettings(e) {
+      e.preventDefault();
+      appState.story.title = document.getElementById('editStoryTitle').value.trim();
+      appState.story.para1 = document.getElementById('editStoryP1').value.trim();
+      appState.story.para2 = document.getElementById('editStoryP2').value.trim();
+      appState.story.para3 = document.getElementById('editStoryP3').value.trim();
+      await persistState();
+      closeModal('storyModal');
+      renderStory();
+      lucide.createIcons();
+      showToast('Our Story updated!');
+    }
+
+    // Gallery Add & Delete
+    function openGalleryModal() {
+      tempNewGalleryFile = null;
+      document.getElementById('newGalleryCaption').value = '';
+      document.getElementById('newGalleryFileStatus').textContent = 'No file selected yet';
+      document.getElementById('galleryModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    async function previewNewGalleryFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/');
+      const url = await fileToDataURL(file);
+      tempNewGalleryFile = {
+        mediaType: isVideo ? 'video' : 'image',
+        mediaUrl: url,
+        name: file.name
+      };
+      document.getElementById('newGalleryFileStatus').textContent = `Selected: ${file.name}`;
+    }
+
+    async function saveNewGalleryItem(e) {
+      e.preventDefault();
+      if (!tempNewGalleryFile) return;
+      const category = document.getElementById('newGalleryCategory').value;
+      const caption = document.getElementById('newGalleryCaption').value.trim() || tempNewGalleryFile.name;
+
+      appState.gallery.unshift({
+        id: 'gal-' + Date.now(),
+        category,
+        caption,
+        mediaType: tempNewGalleryFile.mediaType,
+        mediaUrl: tempNewGalleryFile.mediaUrl
+      });
+
+      await persistState();
+      closeModal('galleryModal');
+      renderAll();
+      showToast('Added to Gallery!');
+    }
+
+    async function deleteGalleryItem(id) {
+      appState.gallery = appState.gallery.filter(g => g.id !== id);
+      await persistState();
+      renderAll();
+      showToast('Gallery item removed.');
+    }
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. CUSTOM ORDER FORM -> WHATSAPP
+    // =========================================================================
+    function toggleCustomSwatch(colorLabel) {
+      const input = document.getElementById('customColoursInput');
+      const current = input.value.trim();
+      if (!current) {
+        input.value = colorLabel;
+      } else if (!current.includes(colorLabel)) {
+        input.value = `${current}, ${colorLabel}`;
+      }
+    }
+
+    function submitCustomOrder(e) {
+      e.preventDefault();
+      const type = document.getElementById('customProductType').value;
+      const colours = document.getElementById('customColoursInput').value.trim() || 'Not specified';
+      const size = document.getElementById('customSizeInput').value.trim() || 'Standard / Open to suggestions';
+      const notes = document.getElementById('customNotesInput').value.trim() || 'None';
+      const name = document.getElementById('customCustomerName').value.trim();
+      const contact = document.getElementById('customCustomerContact').value.trim();
+
+      const message =
+        `Hi celestial yarn! I'd like to enquire about a Custom Order:\n\n` +
+        `• Selection: ${type}\n` +
+        `• Preferred Colours: ${colours}\n` +
+        `• Size / Variation: ${size}\n` +
+        `• Customisation Notes: ${notes}\n` +
+        `• Name: ${name}\n` +
+        `• Contact: ${contact}`;
+
+      window.open(`https://wa.me/60178158867?text=${encodeURIComponent(message)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 8. JSON BACKUP & RESTORE
+    // =========================================================================
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `celestial-yarn-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded.');
+    }
+
+    async function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.products) {
+          appState = { ...DEFAULT_STATE, ...parsed };
+          await persistState();
+          renderAll();
+          showToast('Backup restored successfully!');
+        }
+      } catch (err) {
+        showToast('Invalid backup file.');
+      }
+    }
+
+    function escapeQuotes(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      await loadStateFromDB();
+      renderAll();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
